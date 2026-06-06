@@ -1,0 +1,2004 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Concepts for Legal Minds</title>
+  <style>
+    :root {
+      --ink: #1e293b;
+      --muted: #64748b;
+      --paper: #fbfaf7;
+      --panel: #ffffff;
+      --line: #d8dee8;
+      --navy: #20314d;
+      --teal: #167d7f;
+      --green: #4d7c0f;
+      --gold: #a16207;
+      --rose: #be5a52;
+      --violet: #6d5bd0;
+      --blue: #2563eb;
+      --soft-blue: #eaf2ff;
+      --soft-teal: #e6f5f4;
+      --soft-gold: #fff5d9;
+      --soft-green: #edf7df;
+      --soft-rose: #fff0ed;
+      --shadow: 0 18px 45px rgba(30, 41, 59, 0.12);
+      --radius: 8px;
+      --max: 1480px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(234, 242, 255, 0.75), rgba(251, 250, 247, 0) 360px),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -48px;
+      z-index: 100;
+      padding: 10px 12px;
+      color: #fff;
+      background: var(--navy);
+      border-radius: 6px;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 14px;
+    }
+
+    .app-shell {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 64px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 260px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--navy);
+      font-weight: 800;
+      letter-spacing: 0;
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.03rem;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .progress-wrap {
+      min-width: 180px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      overflow: hidden;
+      background: #e8edf5;
+      border-radius: 999px;
+    }
+
+    .progress-fill {
+      width: 12%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+      border-radius: inherit;
+      transition: width 0.2s ease;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr) 280px;
+      gap: 22px;
+      margin-top: 22px;
+      align-items: start;
+    }
+
+    .side-nav,
+    .right-rail {
+      position: sticky;
+      top: 108px;
+      align-self: start;
+      max-height: calc(100vh - 130px);
+      overflow: auto;
+    }
+
+    .nav-panel,
+    .rail-panel,
+    .section-card,
+    .hero,
+    .recap {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(30, 41, 59, 0.08);
+    }
+
+    .nav-panel {
+      padding: 12px;
+    }
+
+    .nav-panel h2,
+    .rail-panel h2 {
+      margin: 6px 8px 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-link {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 7px 9px;
+      color: var(--ink);
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.91rem;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: var(--soft-blue);
+      border-color: #bfd6ff;
+    }
+
+    .nav-link .num {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      color: #fff;
+      background: var(--navy);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .hero {
+      overflow: hidden;
+      scroll-margin-top: 120px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(300px, 1fr) minmax(250px, 0.75fr);
+      gap: 26px;
+      padding: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.04;
+      letter-spacing: 0;
+      color: var(--navy);
+    }
+
+    .hero p {
+      margin: 16px 0 0;
+      color: #3b4b64;
+      max-width: 67ch;
+      font-size: 1.06rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 13px;
+      color: #fff;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(32, 49, 77, 0.18);
+    }
+
+    .button.secondary {
+      color: var(--navy);
+      background: #fff;
+      border-color: var(--line);
+      box-shadow: none;
+    }
+
+    .mini-map {
+      min-height: 360px;
+      padding: 20px;
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(135deg, rgba(22, 125, 127, 0.08), rgba(37, 99, 235, 0.06)),
+        #fff;
+      border-left: 1px solid var(--line);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .section-card {
+      margin-top: 22px;
+      padding: 28px;
+      scroll-margin-top: 120px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      margin: 0 0 6px;
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 2.4vw, 2.2rem);
+      color: var(--navy);
+      letter-spacing: 0;
+      line-height: 1.1;
+    }
+
+    .section-summary {
+      margin: 8px 0 0;
+      max-width: 76ch;
+      color: #3f4f66;
+      font-size: 1rem;
+    }
+
+    .concept-pill {
+      flex: 0 0 auto;
+      max-width: 210px;
+      padding: 9px 11px;
+      border: 1px solid #bed6d5;
+      border-radius: 6px;
+      color: #0f6264;
+      background: var(--soft-teal);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .definition {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0;
+      padding: 16px;
+      background: #f8fbff;
+      border: 1px solid #cfe0fa;
+      border-radius: var(--radius);
+    }
+
+    .definition strong {
+      color: var(--navy);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .info-box,
+    .mini-card,
+    .check-card,
+    details.learning-toggle {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .info-box {
+      padding: 16px;
+    }
+
+    .info-box h3,
+    .mini-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 1.02rem;
+      letter-spacing: 0;
+    }
+
+    .info-box p,
+    .mini-card p {
+      margin: 0;
+      color: #46566f;
+    }
+
+    .mini-card {
+      padding: 15px;
+      min-height: 124px;
+    }
+
+    .mini-card.accent-blue {
+      background: var(--soft-blue);
+      border-color: #c6dbff;
+    }
+
+    .mini-card.accent-teal {
+      background: var(--soft-teal);
+      border-color: #b9dddc;
+    }
+
+    .mini-card.accent-gold {
+      background: var(--soft-gold);
+      border-color: #f0d890;
+    }
+
+    .mini-card.accent-green {
+      background: var(--soft-green);
+      border-color: #cfe6ad;
+    }
+
+    details.learning-toggle {
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    details.learning-toggle summary {
+      cursor: pointer;
+      padding: 13px 15px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #f9fbfd;
+      list-style-position: inside;
+    }
+
+    details.learning-toggle div {
+      padding: 0 15px 15px;
+      color: #46566f;
+    }
+
+    details.learning-toggle code {
+      padding: 2px 5px;
+      background: #edf2f7;
+      border-radius: 4px;
+    }
+
+    .visual-title {
+      margin: 22px 0 10px;
+      color: var(--navy);
+      font-size: 1.12rem;
+    }
+
+    .folder-tree {
+      display: grid;
+      gap: 8px;
+      padding: 18px;
+      background: #122033;
+      color: #dbeafe;
+      border-radius: var(--radius);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      overflow-x: auto;
+    }
+
+    .folder-tree .dim {
+      color: #93a4ba;
+    }
+
+    .folder-tree .file {
+      color: #bfdbfe;
+    }
+
+    .folder-tree .folder {
+      color: #fef3c7;
+      font-weight: 700;
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 16px;
+      border-left: 5px solid var(--teal);
+      background: var(--soft-teal);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      color: #284b52;
+    }
+
+    .callout strong {
+      color: #0f6264;
+    }
+
+    .checks {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .check-card {
+      padding: 15px;
+    }
+
+    .check-card p {
+      margin: 0 0 10px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .answer {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      color: #24422b;
+      background: var(--soft-green);
+      border: 1px solid #c7dfaa;
+      border-radius: 6px;
+    }
+
+    .answer.visible {
+      display: block;
+    }
+
+    .small-btn {
+      min-height: 34px;
+      padding: 6px 10px;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .small-btn:hover {
+      border-color: #9db8df;
+      background: #f8fbff;
+    }
+
+    .terminal {
+      margin-top: 14px;
+      padding: 16px;
+      color: #dbeafe;
+      background: #101827;
+      border-radius: var(--radius);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+
+    .terminal .prompt {
+      color: #93c5fd;
+    }
+
+    .terminal .ok {
+      color: #bbf7d0;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+      padding-top: 24px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 37px;
+      height: 3px;
+      background: #c7d4e5;
+    }
+
+    .commit {
+      position: relative;
+      z-index: 1;
+      padding: 42px 14px 14px;
+      min-height: 150px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .commit::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 14px;
+      width: 22px;
+      height: 22px;
+      background: var(--teal);
+      border: 4px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--teal);
+    }
+
+    .commit h3 {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 0.98rem;
+    }
+
+    .commit p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .split-visual {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .place {
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      min-height: 220px;
+    }
+
+    .place h3 {
+      margin: 0;
+      color: var(--navy);
+    }
+
+    .place ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #46566f;
+    }
+
+    .arrow-column {
+      display: grid;
+      place-items: center;
+      min-width: 72px;
+      color: var(--teal);
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    .dependency-demo {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 18px;
+    }
+
+    .json-card {
+      padding: 16px;
+      background: #101827;
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow-x: auto;
+      font-size: 0.86rem;
+    }
+
+    .ingredient-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .ingredient {
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 18px rgba(30, 41, 59, 0.06);
+    }
+
+    .ingredient strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .ingredient span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .branch-playground {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .branch-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .branch-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .flow-stage {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .flow-stage.dimmed {
+      opacity: 0.35;
+      transform: scale(0.97);
+    }
+
+    .motion-dot {
+      opacity: 0;
+    }
+
+    .motion-dot.running {
+      opacity: 1;
+      animation: moveDot 3.2s ease-in-out forwards;
+    }
+
+    @keyframes moveDot {
+      0% {
+        transform: translate(0, 0);
+        opacity: 1;
+      }
+      32% {
+        transform: translate(185px, 0);
+      }
+      66% {
+        transform: translate(370px, 0);
+      }
+      100% {
+        transform: translate(555px, 0);
+        opacity: 0;
+      }
+    }
+
+    .rail-panel {
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .rail-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 0 0 12px;
+    }
+
+    .rail-tab {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .rail-tab.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .rail-content {
+      display: none;
+    }
+
+    .rail-content.active {
+      display: block;
+    }
+
+    .glossary-search {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .term-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .term {
+      padding: 10px;
+      background: #f9fbfd;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+
+    .term strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .term span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .command-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .command {
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .command code {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--teal);
+      font-weight: 800;
+      white-space: normal;
+    }
+
+    .command span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .recap {
+      margin-top: 22px;
+      padding: 30px;
+    }
+
+    .recap h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 2rem;
+    }
+
+    .recap-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .recap-item {
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .recap-item strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .next-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .next-list li {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f9fbfd;
+    }
+
+    .mobile-nav {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .mobile-nav select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    @media (max-width: 1180px) {
+      .layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+      }
+
+      .right-rail {
+        position: static;
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        max-height: none;
+        order: 3;
+      }
+
+      .rail-panel {
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        width: min(100% - 20px, var(--max));
+        padding-top: 10px;
+      }
+
+      .topbar {
+        position: static;
+        grid-template-columns: 1fr;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .side-nav {
+        display: none;
+      }
+
+      .mobile-nav {
+        display: block;
+      }
+
+      .hero-inner,
+      .grid-2,
+      .grid-3,
+      .dependency-demo,
+      .split-visual,
+      .recap-list,
+      .next-list,
+      .right-rail {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-map {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .concept-pill {
+        max-width: none;
+        margin-top: 12px;
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+        padding-top: 0;
+      }
+
+      .timeline::before {
+        display: none;
+      }
+
+      .arrow-column {
+        min-height: 44px;
+        transform: rotate(90deg);
+      }
+    }
+
+    @media print {
+      .topbar,
+      .side-nav,
+      .right-rail,
+      .mobile-nav,
+      .button,
+      .small-btn {
+        display: none !important;
+      }
+
+      .app-shell,
+      .layout {
+        width: 100%;
+        display: block;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .section-card,
+      .hero,
+      .recap {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to learning dashboard</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CC</div>
+        <div>
+          <h1>Code Concepts for Legal Minds</h1>
+          <p>Application code, Git, GitHub, Vercel, and Supabase without the fog.</p>
+        </div>
+      </div>
+      <div class="progress-wrap" aria-label="Reading progress">
+        <div class="progress-label">
+          <span>Dashboard progress</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="hero-actions">
+        <a class="button secondary" href="#glossary">Glossary</a>
+        <a class="button" href="#cheat-sheet">Commands</a>
+      </div>
+    </header>
+
+    <div class="mobile-nav">
+      <label for="sectionJump" class="section-kicker">Jump to a lesson</label>
+      <select id="sectionJump">
+        <option value="#big-picture">Big picture</option>
+        <option value="#repo">1. Repo</option>
+        <option value="#where-code-lives">2. Where code lives</option>
+        <option value="#dependencies">3. Dependencies</option>
+        <option value="#git">4. Git</option>
+        <option value="#github">5. GitHub</option>
+        <option value="#branches">6. Branches</option>
+        <option value="#deployment">7. Deployment</option>
+        <option value="#end-to-end">8. End-to-end flow</option>
+        <option value="#recap">Recap</option>
+      </select>
+    </div>
+
+    <div class="layout">
+      <aside class="side-nav" aria-label="Lesson navigation">
+        <nav class="nav-panel">
+          <h2>Learning path</h2>
+          <ul class="nav-list">
+            <li><a class="nav-link active" href="#big-picture"><span class="num">0</span><span>Big picture</span></a></li>
+            <li><a class="nav-link" href="#repo"><span class="num">1</span><span>Codebase and repo</span></a></li>
+            <li><a class="nav-link" href="#where-code-lives"><span class="num">2</span><span>Local vs cloud</span></a></li>
+            <li><a class="nav-link" href="#dependencies"><span class="num">3</span><span>Dependencies</span></a></li>
+            <li><a class="nav-link" href="#git"><span class="num">4</span><span>Git snapshots</span></a></li>
+            <li><a class="nav-link" href="#github"><span class="num">5</span><span>GitHub remotes</span></a></li>
+            <li><a class="nav-link" href="#branches"><span class="num">6</span><span>Branches</span></a></li>
+            <li><a class="nav-link" href="#deployment"><span class="num">7</span><span>Deployment</span></a></li>
+            <li><a class="nav-link" href="#end-to-end"><span class="num">8</span><span>End-to-end</span></a></li>
+            <li><a class="nav-link" href="#recap"><span class="num">✓</span><span>Recap and next</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="main">
+        <section class="hero" id="big-picture">
+          <div class="hero-inner">
+            <div>
+              <div class="eyebrow">Big-picture mental model</div>
+              <h2>Your app is a working matter file that can be published.</h2>
+              <p>
+                Think of a software project like a carefully managed legal matter: a local working file, a signed history of amendments, an off-site system of record, and a published version that clients can actually use. Your fitness app stack makes that concrete: React is the drafted interface, Git tracks the drafting history, GitHub stores the official copy, Vercel publishes the app, and Supabase stores the live records.
+              </p>
+              <div class="hero-actions">
+                <a class="button" href="#repo">Start the progression</a>
+                <button class="button secondary" data-run-animation>Animate the flow</button>
+              </div>
+            </div>
+            <div class="mini-map" aria-label="Mini flow diagram">
+              <svg viewBox="0 0 620 360" role="img" aria-labelledby="miniTitle miniDesc">
+                <title id="miniTitle">Laptop to live app flow</title>
+                <desc id="miniDesc">A file moves from Mac to Git, GitHub, Vercel, phone, and Supabase.</desc>
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#167d7f"></path>
+                  </marker>
+                </defs>
+                <rect x="25" y="55" width="120" height="90" rx="8" fill="#eaf2ff" stroke="#9db8df"></rect>
+                <text x="85" y="88" text-anchor="middle" fill="#20314d" font-weight="700">Mac</text>
+                <text x="85" y="113" text-anchor="middle" fill="#475569" font-size="14">edit files</text>
+
+                <rect x="185" y="55" width="120" height="90" rx="8" fill="#edf7df" stroke="#b8d889"></rect>
+                <text x="245" y="88" text-anchor="middle" fill="#20314d" font-weight="700">Git</text>
+                <text x="245" y="113" text-anchor="middle" fill="#475569" font-size="14">snapshot</text>
+
+                <rect x="345" y="55" width="120" height="90" rx="8" fill="#fff5d9" stroke="#e3c86b"></rect>
+                <text x="405" y="88" text-anchor="middle" fill="#20314d" font-weight="700">GitHub</text>
+                <text x="405" y="113" text-anchor="middle" fill="#475569" font-size="14">official copy</text>
+
+                <rect x="500" y="55" width="95" height="90" rx="8" fill="#fff0ed" stroke="#e9b4ae"></rect>
+                <text x="548" y="88" text-anchor="middle" fill="#20314d" font-weight="700">Vercel</text>
+                <text x="548" y="113" text-anchor="middle" fill="#475569" font-size="14">live app</text>
+
+                <rect x="395" y="225" width="130" height="76" rx="8" fill="#e6f5f4" stroke="#93cfcd"></rect>
+                <text x="460" y="257" text-anchor="middle" fill="#20314d" font-weight="700">Supabase</text>
+                <text x="460" y="281" text-anchor="middle" fill="#475569" font-size="14">live records</text>
+
+                <path d="M145 100 L178 100" stroke="#167d7f" stroke-width="3" marker-end="url(#arrow)"></path>
+                <path d="M305 100 L338 100" stroke="#167d7f" stroke-width="3" marker-end="url(#arrow)"></path>
+                <path d="M465 100 L493 100" stroke="#167d7f" stroke-width="3" marker-end="url(#arrow)"></path>
+                <path d="M548 146 C548 198 520 218 493 226" stroke="#167d7f" stroke-width="3" fill="none" marker-end="url(#arrow)"></path>
+                <path d="M460 225 C430 190 458 162 513 145" stroke="#167d7f" stroke-width="2" fill="none" stroke-dasharray="5 6"></path>
+                <circle class="motion-dot" data-motion-dot cx="50" cy="100" r="10" fill="#2563eb"></circle>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="repo">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Lesson 1</p>
+              <h2>What a codebase and repository are</h2>
+              <p class="section-summary">A codebase is the full collection of files that make an app work. A repository, often shortened to repo, is that project folder when it is tracked by Git, like a matter file with a complete amendment history.</p>
+            </div>
+            <div class="concept-pill">Core idea: the app is not one file. It is an organized record set.</div>
+          </div>
+
+          <div class="definition">
+            <div><strong>Codebase:</strong> the app's working body of files, including screens, styles, settings, and notes. Legal analogy: the full deal folder, not just the final agreement.</div>
+            <div><strong>Repository:</strong> a codebase with version history attached by Git. Legal analogy: a matter file where every signed amendment can be traced.</div>
+          </div>
+
+          <h3 class="visual-title">A React fitness app as a folder tree</h3>
+          <div class="folder-tree" aria-label="Example project folder tree">
+            <div><span class="folder">elevate-fitness/</span> <span class="dim">repo root, the main matter folder</span></div>
+            <div>├── <span class="folder">src/</span> <span class="dim">application source files</span></div>
+            <div>│   ├── <span class="file">App.jsx</span> <span class="dim">main React screen</span></div>
+            <div>│   ├── <span class="file">WorkoutTracker.jsx</span> <span class="dim">fitness workflow component</span></div>
+            <div>│   └── <span class="file">supabaseClient.js</span> <span class="dim">database connection setup</span></div>
+            <div>├── <span class="folder">public/</span> <span class="dim">static files shown as-is</span></div>
+            <div>├── <span class="file">package.json</span> <span class="dim">recipe and incorporated materials list</span></div>
+            <div>├── <span class="file">README.md</span> <span class="dim">orientation memo for humans</span></div>
+            <div>└── <span class="folder">.git/</span> <span class="dim">Git's hidden history file room</span></div>
+          </div>
+
+          <div class="grid-3">
+            <div class="mini-card accent-blue">
+              <h3>Files</h3>
+              <p>Individual clauses, exhibits, and schedules of the app. A screen, style file, or setting file each has a job.</p>
+            </div>
+            <div class="mini-card accent-teal">
+              <h3>Folders</h3>
+              <p>Logical binders. They keep related files together so a human and an AI coding tool can navigate the work.</p>
+            </div>
+            <div class="mini-card accent-gold">
+              <h3>Root</h3>
+              <p>The top-level project folder. Commands usually run here because this is where the project's instructions live.</p>
+            </div>
+          </div>
+
+          <details class="learning-toggle">
+            <summary>Show the analogy</summary>
+            <div>A repo is like a fiduciary matter file: the folder structure matters because people need to find the governing documents, the source of authority, the amendments, and the current operative version without guessing.</div>
+          </details>
+          <details class="learning-toggle">
+            <summary>Show an example from the fitness app</summary>
+            <div>If you edit a React component that displays workout sets, that is like editing one exhibit in a larger agreement. The app may still rely on other files for login, database access, and deployment settings.</div>
+          </details>
+
+          <div class="checks">
+            <div class="check-card">
+              <p>Knowledge check: Is a repo the same thing as the live app on the internet?</p>
+              <button class="small-btn" data-answer="repo-a1">Reveal answer</button>
+              <div class="answer" id="repo-a1">No. The repo stores and tracks the source files. The live app is the published result created from those files.</div>
+            </div>
+            <div class="check-card">
+              <p>Knowledge check: Why is the root folder important?</p>
+              <button class="small-btn" data-answer="repo-a2">Reveal answer</button>
+              <div class="answer" id="repo-a2">It is where project-level instructions live, such as Git history, dependency lists, and build settings. It is the cover page of the matter file.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="where-code-lives">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Lesson 2</p>
+              <h2>Where code lives: local machine vs. cloud</h2>
+              <p class="section-summary">Local means files on your Mac. Cloud means files or running services on someone else's server. A coding project should live in a plain local folder tracked by Git, not in an iCloud-synced folder, because sync tools can rewrite or pause files while Git is trying to preserve exact history.</p>
+            </div>
+            <div class="concept-pill">Core idea: Git should manage code history. iCloud should not.</div>
+          </div>
+
+          <div class="definition">
+            <div><strong>Local:</strong> stored on your laptop's drive. Legal analogy: your working draft folder on your desk.</div>
+            <div><strong>Cloud:</strong> stored or running on remote servers. Legal analogy: the off-site records room, filing portal, or client-facing publication site.</div>
+          </div>
+
+          <div class="split-visual">
+            <div class="place">
+              <h3>Plain local folder</h3>
+              <ul>
+                <li>Example: <code>~/Projects/elevate-fitness</code></li>
+                <li>Git can track precise file changes.</li>
+                <li>Commands run predictably.</li>
+                <li>Your GitHub copy provides backup and device sync.</li>
+              </ul>
+            </div>
+            <div class="arrow-column" aria-hidden="true">vs.</div>
+            <div class="place">
+              <h3>Syncing folder such as iCloud</h3>
+              <ul>
+                <li>Files may be downloaded on demand.</li>
+                <li>Sync conflict copies can appear.</li>
+                <li>Hidden Git files can sync slowly or oddly.</li>
+                <li>Two systems compete to manage the same record.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="visual-title">The clean ownership model</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 880 300" role="img" aria-label="Plain folder, Git, GitHub, and live services ownership model">
+              <defs>
+                <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#167d7f"></path>
+                </marker>
+              </defs>
+              <rect x="40" y="72" width="190" height="118" rx="8" fill="#eaf2ff" stroke="#9db8df"></rect>
+              <text x="135" y="112" text-anchor="middle" fill="#20314d" font-size="22" font-weight="700">Mac folder</text>
+              <text x="135" y="142" text-anchor="middle" fill="#475569">~/Projects/app</text>
+              <text x="135" y="168" text-anchor="middle" fill="#475569">working drafts</text>
+
+              <rect x="330" y="72" width="190" height="118" rx="8" fill="#edf7df" stroke="#b8d889"></rect>
+              <text x="425" y="112" text-anchor="middle" fill="#20314d" font-size="22" font-weight="700">Git</text>
+              <text x="425" y="142" text-anchor="middle" fill="#475569">local history</text>
+              <text x="425" y="168" text-anchor="middle" fill="#475569">dated snapshots</text>
+
+              <rect x="620" y="72" width="210" height="118" rx="8" fill="#fff5d9" stroke="#e3c86b"></rect>
+              <text x="725" y="112" text-anchor="middle" fill="#20314d" font-size="22" font-weight="700">GitHub</text>
+              <text x="725" y="142" text-anchor="middle" fill="#475569">remote official copy</text>
+              <text x="725" y="168" text-anchor="middle" fill="#475569">backup and sharing</text>
+
+              <path d="M232 130 L322 130" stroke="#167d7f" stroke-width="4" marker-end="url(#arrow2)"></path>
+              <path d="M522 130 L612 130" stroke="#167d7f" stroke-width="4" marker-end="url(#arrow2)"></path>
+              <text x="276" y="112" text-anchor="middle" fill="#167d7f" font-weight="700">commit</text>
+              <text x="567" y="112" text-anchor="middle" fill="#167d7f" font-weight="700">push</text>
+
+              <path d="M70 232 C195 262 320 262 445 232" stroke="#be5a52" stroke-width="3" fill="none" stroke-dasharray="8 8"></path>
+              <text x="258" y="275" text-anchor="middle" fill="#be5a52" font-weight="700">Avoid adding iCloud as another hidden manager.</text>
+            </svg>
+          </div>
+
+          <div class="callout"><strong>Practical rule:</strong> put coding projects in <code>~/Projects</code>, track them with Git, push to GitHub, and let GitHub handle backup, history, and sharing.</div>
+
+          <details class="learning-toggle">
+            <summary>Show the analogy</summary>
+            <div>Putting a Git repo in iCloud is like having both the records department and an automatic photocopier independently renumber, move, and archive the same matter file. Each system means well; together they create avoidable risk.</div>
+          </details>
+          <details class="learning-toggle">
+            <summary>Show an example</summary>
+            <div>If <code>node_modules</code> or <code>.git</code> is syncing slowly, your AI coding tool may see files in a half-present state. Git may then report confusing changes that were created by sync timing, not by your real work.</div>
+          </details>
+
+          <div class="checks">
+            <div class="check-card">
+              <p>Knowledge check: If the live app works on your phone, does it need the files on your laptop to stay open?</p>
+              <button class="small-btn" data-answer="lives-a1">Reveal answer</button>
+              <div class="answer" id="lives-a1">No. Once deployed, the live app runs from the host. Your laptop is the drafting environment, not the live server.</div>
+            </div>
+            <div class="check-card">
+              <p>Knowledge check: Why prefer GitHub over iCloud for code backup?</p>
+              <button class="small-btn" data-answer="lives-a2">Reveal answer</button>
+              <div class="answer" id="lives-a2">GitHub understands Git history, branches, commits, and code collaboration. iCloud syncs ordinary files but does not understand software project history.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="dependencies">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Lesson 3</p>
+              <h2>Dependencies, package.json, node_modules, and npm install</h2>
+              <p class="section-summary">A dependency is outside code your project relies on. In a React app, dependencies are common building blocks, like React itself, that your app incorporates instead of drafting from scratch.</p>
+            </div>
+            <div class="concept-pill">Core idea: keep the recipe, regenerate the bulky binder.</div>
+          </div>
+
+          <div class="definition">
+            <div><strong>Dependency:</strong> reusable outside code your project needs. Legal analogy: standard provisions or reference materials incorporated by reference.</div>
+            <div><strong>package.json:</strong> the project recipe and list of incorporated materials. Legal analogy: a schedule that says exactly which standard forms and exhibits apply.</div>
+            <div><strong>node_modules:</strong> the downloaded binder of all dependency files. Legal analogy: the bulky stack of all referenced materials, useful locally but rebuildable from the schedule.</div>
+            <div><strong>npm install:</strong> the command that reads <code>package.json</code> and downloads the dependency binder. Legal analogy: assembling every incorporated exhibit listed in the schedule.</div>
+          </div>
+
+          <div class="dependency-demo">
+            <div class="json-card" aria-label="package.json example">
+<pre>{
+  "name": "elevate-fitness",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}</pre>
+            </div>
+            <div>
+              <div class="ingredient-stack">
+                <div class="ingredient"><strong>React</strong><span>Builds the screen as reusable components.</span></div>
+                <div class="ingredient"><strong>React DOM</strong><span>Places React screens into the browser page.</span></div>
+                <div class="ingredient"><strong>Supabase JS</strong><span>Lets the app talk to the database.</span></div>
+                <div class="ingredient"><strong>Vite</strong><span>Runs and builds the app during development.</span></div>
+              </div>
+              <div class="terminal">
+                <div><span class="prompt">$</span> npm install</div>
+                <div class="ok">Reads package.json</div>
+                <div class="ok">Downloads dependency files</div>
+                <div class="ok">Creates node_modules locally</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout"><strong>Important:</strong> you usually do not commit <code>node_modules</code> to GitHub because it is huge and rebuildable. You commit <code>package.json</code> and the lockfile, which tell any machine how to rebuild the same dependency set.</div>
+
+          <details class="learning-toggle">
+            <summary>Show the analogy</summary>
+            <div><code>package.json</code> is the list of incorporated materials. <code>node_modules</code> is the assembled binder. If the binder goes missing, you can rebuild it from the list with <code>npm install</code>.</div>
+          </details>
+          <details class="learning-toggle">
+            <summary>Show an example</summary>
+            <div>When you clone the fitness app on a new Mac, the repo may not include <code>node_modules</code>. Running <code>npm install</code> recreates it so the app can run locally.</div>
+          </details>
+
+          <div class="checks">
+            <div class="check-card">
+              <p>Knowledge check: Which file should you read to see what outside code a project uses?</p>
+              <button class="small-btn" data-answer="dep-a1">Reveal answer</button>
+              <div class="answer" id="dep-a1"><code>package.json</code>. It is the project recipe and list of incorporated materials.</div>
+            </div>
+            <div class="check-card">
+              <p>Knowledge check: Why is <code>node_modules</code> usually not the system of record?</p>
+              <button class="small-btn" data-answer="dep-a2">Reveal answer</button>
+              <div class="answer" id="dep-a2">Because it is bulky and regenerable. The reliable record is the dependency list and lockfile, not the downloaded binder.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="git">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Lesson 4</p>
+              <h2>Version control with Git</h2>
+              <p class="section-summary">Git is software that records the history of your code. A commit is a dated snapshot with a message, like an annotated contract amendment placed in the file.</p>
+            </div>
+            <div class="concept-pill">Core idea: save meaningful snapshots, not just files.</div>
+          </div>
+
+          <div class="definition">
+            <div><strong>Git:</strong> a local history system for code. Legal analogy: a version-controlled record room for the matter file.</div>
+            <div><strong>Commit:</strong> a saved snapshot of selected changes with a message. Legal analogy: a dated amendment that says what changed and why.</div>
+            <div><strong>Staging:</strong> choosing which changes go into the next commit. Legal analogy: marking only the exhibits that belong in this amendment package.</div>
+            <div><strong>History:</strong> the ordered list of commits. Legal analogy: the amendment chain and audit trail.</div>
+          </div>
+
+          <h3 class="visual-title">A commit timeline</h3>
+          <div class="timeline" aria-label="Commit timeline">
+            <div class="commit">
+              <h3>Initial app shell</h3>
+              <p>Created the React app foundation and first screen.</p>
+            </div>
+            <div class="commit">
+              <h3>Add Supabase login</h3>
+              <p>Connected authentication and user records.</p>
+            </div>
+            <div class="commit">
+              <h3>Track workout sets</h3>
+              <p>Added the core fitness workflow.</p>
+            </div>
+            <div class="commit">
+              <h3>Fix mobile layout</h3>
+              <p>Improved phone display before deployment.</p>
+            </div>
+          </div>
+
+          <div class="terminal">
+            <div><span class="prompt">$</span> git status</div>
+            <div>Shows what changed.</div>
+            <br>
+            <div><span class="prompt">$</span> git add src/WorkoutTracker.jsx</div>
+            <div>Stages one file for the next snapshot.</div>
+            <br>
+            <div><span class="prompt">$</span> git commit -m "Add workout set tracking"</div>
+            <div>Creates the dated, annotated snapshot.</div>
+          </div>
+
+          <details class="learning-toggle">
+            <summary>Show the analogy</summary>
+            <div>Staging is like deciding which redlined provisions are ready for a formal amendment. A commit message is the cover memo that future you will rely on.</div>
+          </details>
+          <details class="learning-toggle">
+            <summary>Show an example</summary>
+            <div>A good message says <code>Add Supabase workout history table</code>. A weak message says <code>changes</code>. Both create a snapshot, but only one helps you read the project history later.</div>
+          </details>
+
+          <div class="checks">
+            <div class="check-card">
+              <p>Knowledge check: What is the difference between saving a file and committing?</p>
+              <button class="small-btn" data-answer="git-a1">Reveal answer</button>
+              <div class="answer" id="git-a1">Saving changes your local file. Committing records a named snapshot in Git history so you can understand or restore that point later.</div>
+            </div>
+            <div class="check-card">
+              <p>Knowledge check: Why do commit messages matter?</p>
+              <button class="small-btn" data-answer="git-a2">Reveal answer</button>
+              <div class="answer" id="git-a2">They explain the purpose of a change. A future reader should not have to reconstruct intent from raw file edits.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="github">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Lesson 5</p>
+              <h2>Remotes and GitHub</h2>
+              <p class="section-summary">A remote is another copy of your repo stored elsewhere. GitHub is a cloud service that hosts Git repos, like a secure off-site records room and system of record for your project.</p>
+            </div>
+            <div class="concept-pill">Core idea: local work becomes durable when pushed.</div>
+          </div>
+
+          <div class="definition">
+            <div><strong>Remote:</strong> a named cloud copy of your local repo. Legal analogy: an official off-site copy of the matter file.</div>
+            <div><strong>GitHub:</strong> a website that stores Git repositories and helps people review, share, and restore code. Legal analogy: the secure records room plus audit desk.</div>
+            <div><strong>Push:</strong> send local commits to GitHub. Legal analogy: file the signed amendment in the official records room.</div>
+            <div><strong>Pull:</strong> bring newer remote commits down to your Mac. Legal analogy: retrieve the latest official file before drafting.</div>
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 940 330" role="img" aria-label="Local repo and GitHub remote push pull flow">
+              <defs>
+                <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#167d7f"></path>
+                </marker>
+              </defs>
+              <rect x="70" y="72" width="290" height="170" rx="8" fill="#eaf2ff" stroke="#9db8df"></rect>
+              <text x="215" y="112" text-anchor="middle" fill="#20314d" font-size="24" font-weight="700">Local repo on Mac</text>
+              <text x="215" y="145" text-anchor="middle" fill="#475569">Files you edit</text>
+              <text x="215" y="174" text-anchor="middle" fill="#475569">Commits you create</text>
+              <text x="215" y="203" text-anchor="middle" fill="#475569">Can work offline</text>
+
+              <rect x="580" y="72" width="290" height="170" rx="8" fill="#fff5d9" stroke="#e3c86b"></rect>
+              <text x="725" y="112" text-anchor="middle" fill="#20314d" font-size="24" font-weight="700">Remote repo on GitHub</text>
+              <text x="725" y="145" text-anchor="middle" fill="#475569">Backup and system of record</text>
+              <text x="725" y="174" text-anchor="middle" fill="#475569">Available from other devices</text>
+              <text x="725" y="203" text-anchor="middle" fill="#475569">Triggers deployment</text>
+
+              <path d="M365 132 L570 132" stroke="#167d7f" stroke-width="4" marker-end="url(#arrow3)"></path>
+              <text x="468" y="112" text-anchor="middle" fill="#167d7f" font-weight="700">git push</text>
+              <path d="M575 190 L370 190" stroke="#6d5bd0" stroke-width="4" marker-end="url(#arrow3)"></path>
+              <text x="468" y="220" text-anchor="middle" fill="#6d5bd0" font-weight="700">git pull</text>
+            </svg>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-box">
+              <h3>Push when a local snapshot is worth preserving</h3>
+              <p>A commit only on your laptop is not yet in GitHub. Push it when you want the official copy, backup, collaboration, or deployment system to see it.</p>
+            </div>
+            <div class="info-box">
+              <h3>Pull before you draft from another device</h3>
+              <p>If another computer or teammate changed GitHub, pull before editing so your local copy starts from the current official record.</p>
+            </div>
+          </div>
+
+          <details class="learning-toggle">
+            <summary>Show the analogy</summary>
+            <div>Push is filing the amendment. Pull is checking out the latest official file before you mark it up. GitHub is not the live app; it is the authoritative record from which deployment can begin.</div>
+          </details>
+          <details class="learning-toggle">
+            <summary>Show an example</summary>
+            <div>After fixing a bug in the fitness app locally, you commit it, push to GitHub, and Vercel can then notice the new commit and publish the updated app.</div>
+          </details>
+
+          <div class="checks">
+            <div class="check-card">
+              <p>Knowledge check: Does committing automatically put code on GitHub?</p>
+              <button class="small-btn" data-answer="gh-a1">Reveal answer</button>
+              <div class="answer" id="gh-a1">No. Commit records the snapshot locally. Push sends that snapshot to GitHub.</div>
+            </div>
+            <div class="check-card">
+              <p>Knowledge check: What role does GitHub play in your code workflow?</p>
+              <button class="small-btn" data-answer="gh-a2">Reveal answer</button>
+              <div class="answer" id="gh-a2">It is the remote source of truth, backup, sharing surface, and often the trigger that tells a host like Vercel to deploy.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="branches">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Lesson 6</p>
+              <h2>Branches and merging</h2>
+              <p class="section-summary">A branch is a safe parallel draft of the code. Merging brings a branch's changes back into the main line when they are ready.</p>
+            </div>
+            <div class="concept-pill">Core idea: draft risky changes without disturbing the main version.</div>
+          </div>
+
+          <div class="definition">
+            <div><strong>Branch:</strong> a parallel line of work in the same repo. Legal analogy: a separate negotiation draft that does not disturb the signed main file.</div>
+            <div><strong>Main branch:</strong> the primary version of the project. Legal analogy: the current operative draft or official form.</div>
+            <div><strong>Merge:</strong> bring one branch's changes into another. Legal analogy: accept approved language from a side draft into the main agreement.</div>
+          </div>
+
+          <div class="branch-playground">
+            <div class="branch-controls">
+              <button class="small-btn" data-branch-state="main">View main</button>
+              <button class="small-btn" data-branch-state="feature">View feature branch</button>
+              <button class="small-btn" data-branch-state="merged">Merge feature</button>
+            </div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 880 280" role="img" aria-label="Branch and merge diagram">
+                <path d="M80 145 C220 145 360 145 800 145" stroke="#20314d" stroke-width="8" fill="none" stroke-linecap="round"></path>
+                <circle cx="120" cy="145" r="14" fill="#20314d"></circle>
+                <circle cx="330" cy="145" r="14" fill="#20314d"></circle>
+                <circle cx="760" cy="145" r="14" fill="#20314d"></circle>
+                <text x="120" y="190" text-anchor="middle" fill="#475569">main</text>
+                <text x="330" y="190" text-anchor="middle" fill="#475569">stable app</text>
+                <text x="760" y="190" text-anchor="middle" fill="#475569">current</text>
+
+                <path id="featurePath" d="M330 145 C420 70 545 70 640 145" stroke="#167d7f" stroke-width="8" fill="none" stroke-linecap="round"></path>
+                <circle id="featureDot1" cx="468" cy="89" r="14" fill="#167d7f"></circle>
+                <circle id="featureDot2" cx="590" cy="106" r="14" fill="#167d7f"></circle>
+                <text id="featureLabel" x="525" y="58" text-anchor="middle" fill="#167d7f" font-weight="700">feature: redesign workout screen</text>
+                <path id="mergeGlow" d="M640 145 C686 145 716 145 760 145" stroke="#a16207" stroke-width="12" fill="none" stroke-linecap="round" opacity="0"></path>
+              </svg>
+            </div>
+            <p class="branch-note" id="branchNote">Main is the stable line. You can read it as the operative draft.</p>
+          </div>
+
+          <details class="learning-toggle">
+            <summary>Show the analogy</summary>
+            <div>A branch lets you test a new clause set in a separate draft. When everyone is comfortable, you merge the approved language into the main document.</div>
+          </details>
+          <details class="learning-toggle">
+            <summary>Show an example</summary>
+            <div>You might create a branch named <code>workout-history-redesign</code>, experiment there, and merge only after the screen works on desktop and phone.</div>
+          </details>
+
+          <div class="checks">
+            <div class="check-card">
+              <p>Knowledge check: Why use a branch instead of editing main directly?</p>
+              <button class="small-btn" data-answer="branch-a1">Reveal answer</button>
+              <div class="answer" id="branch-a1">A branch gives you a safe workspace for changes that may take time or need review before becoming the primary version.</div>
+            </div>
+            <div class="check-card">
+              <p>Knowledge check: What does merging do?</p>
+              <button class="small-btn" data-answer="branch-a2">Reveal answer</button>
+              <div class="answer" id="branch-a2">It brings the approved changes from one branch into another, usually into main.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="deployment">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Lesson 7</p>
+              <h2>Deployment: from code to a live app</h2>
+              <p class="section-summary">Deployment is the process of publishing app code so people can use it through a browser. In your stack, Vercel watches GitHub, builds the React app, and serves the live website while Supabase stores live data.</p>
+            </div>
+            <div class="concept-pill">Core idea: the live app is independent of your laptop.</div>
+          </div>
+
+          <div class="definition">
+            <div><strong>Deployment:</strong> publishing code to a host so it becomes a running app. Legal analogy: executing and publishing a document so it becomes operative for clients.</div>
+            <div><strong>Vercel:</strong> a hosting platform that builds and serves web apps. Legal analogy: the publication desk that turns the approved file into a live client-facing portal.</div>
+            <div><strong>Supabase:</strong> a hosted database and backend service. Legal analogy: the live records system where user data and transactions are stored.</div>
+            <div><strong>Build:</strong> the host packages source files into browser-ready files. Legal analogy: assembling the executed set into the final publication packet.</div>
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 980 430" role="img" aria-label="Local GitHub Vercel Supabase deployment flow">
+              <defs>
+                <marker id="arrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#167d7f"></path>
+                </marker>
+              </defs>
+              <rect x="50" y="72" width="170" height="100" rx="8" fill="#eaf2ff" stroke="#9db8df"></rect>
+              <text x="135" y="111" text-anchor="middle" fill="#20314d" font-size="21" font-weight="700">Mac</text>
+              <text x="135" y="141" text-anchor="middle" fill="#475569">edit React code</text>
+
+              <rect x="295" y="72" width="170" height="100" rx="8" fill="#fff5d9" stroke="#e3c86b"></rect>
+              <text x="380" y="111" text-anchor="middle" fill="#20314d" font-size="21" font-weight="700">GitHub</text>
+              <text x="380" y="141" text-anchor="middle" fill="#475569">remote repo</text>
+
+              <rect x="540" y="72" width="170" height="100" rx="8" fill="#fff0ed" stroke="#e9b4ae"></rect>
+              <text x="625" y="111" text-anchor="middle" fill="#20314d" font-size="21" font-weight="700">Vercel</text>
+              <text x="625" y="141" text-anchor="middle" fill="#475569">build and host</text>
+
+              <rect x="770" y="72" width="160" height="100" rx="8" fill="#edf7df" stroke="#b8d889"></rect>
+              <text x="850" y="111" text-anchor="middle" fill="#20314d" font-size="21" font-weight="700">Phone</text>
+              <text x="850" y="141" text-anchor="middle" fill="#475569">uses live app</text>
+
+              <rect x="540" y="280" width="220" height="92" rx="8" fill="#e6f5f4" stroke="#93cfcd"></rect>
+              <text x="650" y="318" text-anchor="middle" fill="#20314d" font-size="21" font-weight="700">Supabase</text>
+              <text x="650" y="348" text-anchor="middle" fill="#475569">database and auth</text>
+
+              <path d="M222 122 L287 122" stroke="#167d7f" stroke-width="4" marker-end="url(#arrow4)"></path>
+              <text x="255" y="101" text-anchor="middle" fill="#167d7f" font-weight="700">push</text>
+              <path d="M467 122 L532 122" stroke="#167d7f" stroke-width="4" marker-end="url(#arrow4)"></path>
+              <text x="500" y="101" text-anchor="middle" fill="#167d7f" font-weight="700">deploy</text>
+              <path d="M712 122 L762 122" stroke="#167d7f" stroke-width="4" marker-end="url(#arrow4)"></path>
+              <text x="737" y="101" text-anchor="middle" fill="#167d7f" font-weight="700">serve</text>
+              <path d="M850 174 C850 250 785 322 765 326" stroke="#6d5bd0" stroke-width="4" fill="none" marker-end="url(#arrow4)"></path>
+              <path d="M625 174 L646 272" stroke="#6d5bd0" stroke-width="4" fill="none" marker-end="url(#arrow4)"></path>
+              <text x="815" y="264" text-anchor="middle" fill="#6d5bd0" font-weight="700">reads/writes data</text>
+              <text x="575" y="235" text-anchor="middle" fill="#6d5bd0" font-weight="700">connects</text>
+            </svg>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-box">
+              <h3>Live app independence</h3>
+              <p>After deployment, users are visiting Vercel's hosted app. Your laptop can be closed, offline, or missing the project entirely, and the deployed version can still run.</p>
+            </div>
+            <div class="info-box">
+              <h3>Database independence</h3>
+              <p>Supabase is not inside your repo. The code contains instructions for reaching it; the actual user records live in Supabase's hosted database.</p>
+            </div>
+          </div>
+
+          <details class="learning-toggle">
+            <summary>Show the analogy</summary>
+            <div>GitHub is the official file. Vercel is the publication desk. Supabase is the live records system. Your laptop is where drafting happens, not where clients access the operative service.</div>
+          </details>
+          <details class="learning-toggle">
+            <summary>Show an example</summary>
+            <div>When you push a commit that changes the workout screen, Vercel can build that commit. Once the deployment finishes, opening the app on your phone shows the new screen even if your Mac is asleep.</div>
+          </details>
+
+          <div class="checks">
+            <div class="check-card">
+              <p>Knowledge check: Is Supabase usually committed into your repo?</p>
+              <button class="small-btn" data-answer="deploy-a1">Reveal answer</button>
+              <div class="answer" id="deploy-a1">No. The repo contains code and configuration for connecting to Supabase. The database itself is a separate hosted service.</div>
+            </div>
+            <div class="check-card">
+              <p>Knowledge check: What does Vercel do after a GitHub push?</p>
+              <button class="small-btn" data-answer="deploy-a2">Reveal answer</button>
+              <div class="answer" id="deploy-a2">It can pull the new commit, build the app, and publish a new live version.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="end-to-end">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Lesson 8</p>
+              <h2>How it all connects end to end</h2>
+              <p class="section-summary">The complete mental model is a chain: edit locally, commit with Git, push to GitHub, deploy through Vercel, and let the live app read and write Supabase records.</p>
+            </div>
+            <div class="concept-pill">Core idea: every system has a distinct job.</div>
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 1100 520" role="img" aria-label="End to end diagram from editing a file on laptop to live app on phone">
+              <defs>
+                <marker id="arrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#167d7f"></path>
+                </marker>
+              </defs>
+              <rect class="flow-stage" data-flow-stage="1" x="35" y="80" width="140" height="110" rx="8" fill="#eaf2ff" stroke="#9db8df"></rect>
+              <text x="105" y="118" text-anchor="middle" fill="#20314d" font-size="18" font-weight="700">1. Edit</text>
+              <text x="105" y="148" text-anchor="middle" fill="#475569">Mac folder</text>
+              <text x="105" y="172" text-anchor="middle" fill="#475569">React file</text>
+
+              <rect class="flow-stage" data-flow-stage="2" x="240" y="80" width="140" height="110" rx="8" fill="#edf7df" stroke="#b8d889"></rect>
+              <text x="310" y="118" text-anchor="middle" fill="#20314d" font-size="18" font-weight="700">2. Stage</text>
+              <text x="310" y="148" text-anchor="middle" fill="#475569">choose files</text>
+              <text x="310" y="172" text-anchor="middle" fill="#475569">git add</text>
+
+              <rect class="flow-stage" data-flow-stage="3" x="445" y="80" width="140" height="110" rx="8" fill="#edf7df" stroke="#b8d889"></rect>
+              <text x="515" y="118" text-anchor="middle" fill="#20314d" font-size="18" font-weight="700">3. Commit</text>
+              <text x="515" y="148" text-anchor="middle" fill="#475569">snapshot</text>
+              <text x="515" y="172" text-anchor="middle" fill="#475569">with message</text>
+
+              <rect class="flow-stage" data-flow-stage="4" x="650" y="80" width="140" height="110" rx="8" fill="#fff5d9" stroke="#e3c86b"></rect>
+              <text x="720" y="118" text-anchor="middle" fill="#20314d" font-size="18" font-weight="700">4. Push</text>
+              <text x="720" y="148" text-anchor="middle" fill="#475569">GitHub</text>
+              <text x="720" y="172" text-anchor="middle" fill="#475569">remote copy</text>
+
+              <rect class="flow-stage" data-flow-stage="5" x="855" y="80" width="180" height="110" rx="8" fill="#fff0ed" stroke="#e9b4ae"></rect>
+              <text x="945" y="118" text-anchor="middle" fill="#20314d" font-size="18" font-weight="700">5. Deploy</text>
+              <text x="945" y="148" text-anchor="middle" fill="#475569">Vercel builds</text>
+              <text x="945" y="172" text-anchor="middle" fill="#475569">live app</text>
+
+              <rect class="flow-stage" data-flow-stage="6" x="855" y="315" width="180" height="110" rx="8" fill="#e6f5f4" stroke="#93cfcd"></rect>
+              <text x="945" y="353" text-anchor="middle" fill="#20314d" font-size="18" font-weight="700">6. Use</text>
+              <text x="945" y="383" text-anchor="middle" fill="#475569">phone browser</text>
+              <text x="945" y="407" text-anchor="middle" fill="#475569">live data</text>
+
+              <rect class="flow-stage" data-flow-stage="7" x="565" y="315" width="190" height="110" rx="8" fill="#e6f5f4" stroke="#93cfcd"></rect>
+              <text x="660" y="353" text-anchor="middle" fill="#20314d" font-size="18" font-weight="700">Supabase</text>
+              <text x="660" y="383" text-anchor="middle" fill="#475569">database</text>
+              <text x="660" y="407" text-anchor="middle" fill="#475569">auth and records</text>
+
+              <path d="M177 135 L232 135" stroke="#167d7f" stroke-width="4" marker-end="url(#arrow5)"></path>
+              <path d="M382 135 L437 135" stroke="#167d7f" stroke-width="4" marker-end="url(#arrow5)"></path>
+              <path d="M587 135 L642 135" stroke="#167d7f" stroke-width="4" marker-end="url(#arrow5)"></path>
+              <path d="M792 135 L847 135" stroke="#167d7f" stroke-width="4" marker-end="url(#arrow5)"></path>
+              <path d="M945 192 L945 307" stroke="#167d7f" stroke-width="4" marker-end="url(#arrow5)"></path>
+              <path d="M854 370 L763 370" stroke="#6d5bd0" stroke-width="4" marker-end="url(#arrow5)"></path>
+              <path d="M755 335 C820 250 850 225 910 192" stroke="#6d5bd0" stroke-width="3" fill="none" stroke-dasharray="8 7"></path>
+              <text x="835" y="258" fill="#6d5bd0" font-weight="700">app talks to database</text>
+              <circle class="motion-dot" data-motion-dot cx="105" cy="135" r="10" fill="#2563eb"></circle>
+            </svg>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-box">
+              <h3>One sentence you can keep</h3>
+              <p>I draft code locally, Git records intentional snapshots, GitHub stores the official copy, Vercel publishes the app, and Supabase stores the live data.</p>
+            </div>
+            <div class="info-box">
+              <h3>The independence rule</h3>
+              <p>The repo, the deployment, and the database are connected but distinct. A problem in one layer does not automatically mean the others are broken.</p>
+            </div>
+          </div>
+
+          <details class="learning-toggle">
+            <summary>Show the analogy</summary>
+            <div>Draft locally, amend formally, file off-site, publish the operative version, and keep client records in the live system. That is the whole workflow in legal terms.</div>
+          </details>
+          <details class="learning-toggle">
+            <summary>Show an example</summary>
+            <div>You edit the fitness app's workout screen on your Mac, commit the change with a message, push to GitHub, Vercel deploys it, and your phone sees the updated screen while workout records continue living in Supabase.</div>
+          </details>
+
+          <div class="checks">
+            <div class="check-card">
+              <p>Knowledge check: Put these in order: Vercel deploys, you commit, you edit, GitHub receives the push.</p>
+              <button class="small-btn" data-answer="end-a1">Reveal answer</button>
+              <div class="answer" id="end-a1">You edit, you commit, GitHub receives the push, Vercel deploys.</div>
+            </div>
+            <div class="check-card">
+              <p>Knowledge check: Why can the app keep running while your laptop is closed?</p>
+              <button class="small-btn" data-answer="end-a2">Reveal answer</button>
+              <div class="answer" id="end-a2">Because the live app is served by Vercel and live records are stored in Supabase. Your laptop is only the drafting environment.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="recap" id="recap">
+          <h2>Short recap</h2>
+          <p>Your code workflow is not magic; it is a records system with a publication step. Keep coding projects in a plain local folder, use Git for precise history, push to GitHub for the official off-site copy, and let Vercel and Supabase run the live app layer.</p>
+          <div class="recap-list">
+            <div class="recap-item"><strong>Repo</strong>Organized matter file for app files.</div>
+            <div class="recap-item"><strong>Git</strong>Dated, annotated amendment history.</div>
+            <div class="recap-item"><strong>GitHub</strong>Secure off-site system of record.</div>
+            <div class="recap-item"><strong>Vercel</strong>Publication desk for the live app.</div>
+            <div class="recap-item"><strong>Supabase</strong>Live records database.</div>
+          </div>
+
+          <h2 style="margin-top: 28px;">Where to go next</h2>
+          <ul class="next-list">
+            <li><strong>Pull requests:</strong> formal review packets for proposed code changes.</li>
+            <li><strong>Environment variables:</strong> private configuration values, such as API keys, kept out of public code.</li>
+            <li><strong>Build logs:</strong> the deployment transcript that explains why a publish succeeded or failed.</li>
+            <li><strong>Database schema:</strong> the table structure behind app records, similar to a records taxonomy.</li>
+            <li><strong>Issue tracking:</strong> a docket for bugs, feature requests, and follow-up work.</li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="right-rail" aria-label="Persistent reference">
+        <section class="rail-panel" id="glossary">
+          <div class="rail-tabs" role="tablist" aria-label="Reference tabs">
+            <button class="rail-tab active" data-rail-tab="glossary-panel" role="tab">Glossary</button>
+            <button class="rail-tab" data-rail-tab="cheat-panel" role="tab">Cheat Sheet</button>
+          </div>
+
+          <div class="rail-content active" id="glossary-panel" role="tabpanel">
+            <h2>Glossary</h2>
+            <input class="glossary-search" id="glossarySearch" type="search" placeholder="Search terms" aria-label="Search glossary">
+            <ul class="term-list" id="termList">
+              <li class="term"><strong>Codebase</strong><span>All app files together; the full deal folder.</span></li>
+              <li class="term"><strong>Repo</strong><span>A Git-tracked codebase; a matter file with history.</span></li>
+              <li class="term"><strong>Local</strong><span>On your Mac; your working draft folder.</span></li>
+              <li class="term"><strong>Cloud</strong><span>On remote servers; the off-site records room.</span></li>
+              <li class="term"><strong>Dependency</strong><span>Outside code used by your app; incorporated materials.</span></li>
+              <li class="term"><strong>package.json</strong><span>The recipe and dependency schedule.</span></li>
+              <li class="term"><strong>node_modules</strong><span>The bulky downloaded dependency binder.</span></li>
+              <li class="term"><strong>Git</strong><span>Local version history; the amendment log.</span></li>
+              <li class="term"><strong>Commit</strong><span>A dated snapshot; an annotated amendment.</span></li>
+              <li class="term"><strong>Stage</strong><span>Select changes for a commit; choose the exhibits.</span></li>
+              <li class="term"><strong>GitHub</strong><span>Remote system of record for code.</span></li>
+              <li class="term"><strong>Push</strong><span>Send commits to GitHub; file the amendment.</span></li>
+              <li class="term"><strong>Pull</strong><span>Bring GitHub updates down; retrieve the official file.</span></li>
+              <li class="term"><strong>Branch</strong><span>Parallel draft; safe separate negotiation copy.</span></li>
+              <li class="term"><strong>Merge</strong><span>Bring approved branch changes into main.</span></li>
+              <li class="term"><strong>Deployment</strong><span>Publish code so users can access the live app.</span></li>
+              <li class="term"><strong>Vercel</strong><span>Host that builds and serves the live web app.</span></li>
+              <li class="term"><strong>Supabase</strong><span>Hosted database and auth service; live records.</span></li>
+            </ul>
+          </div>
+
+          <div class="rail-content" id="cheat-panel" role="tabpanel">
+            <h2 id="cheat-sheet">Command cheat sheet</h2>
+            <ul class="command-list">
+              <li class="command"><code>git clone URL</code><span>Copies a GitHub repo onto your Mac.</span></li>
+              <li class="command"><code>git status</code><span>Shows what changed and what is staged.</span></li>
+              <li class="command"><code>git add FILE</code><span>Stages selected changes for the next commit.</span></li>
+              <li class="command"><code>git commit -m "Message"</code><span>Creates a dated snapshot with an explanatory note.</span></li>
+              <li class="command"><code>git push</code><span>Sends local commits to GitHub.</span></li>
+              <li class="command"><code>git pull</code><span>Gets newer commits from GitHub onto your Mac.</span></li>
+              <li class="command"><code>npm install</code><span>Reads package files and rebuilds dependencies.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="rail-panel">
+          <h2>Friction-light habit</h2>
+          <div class="callout" style="margin-top: 0;">
+            Use <code>~/Projects</code> plus GitHub for code. Avoid iCloud, Desktop, and Documents for active repos when those folders sync.
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    function updateProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = height > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / height) * 100))) : 0;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = pct + "%";
+
+      let current = sections[0];
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= 140) current = section;
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current.id);
+      });
+    }
+
+    document.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    document.getElementById("sectionJump").addEventListener("change", (event) => {
+      const target = document.querySelector(event.target.value);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.querySelectorAll("[data-answer]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const answer = document.getElementById(button.dataset.answer);
+        const shown = answer.classList.toggle("visible");
+        button.textContent = shown ? "Hide answer" : "Reveal answer";
+      });
+    });
+
+    document.querySelectorAll("[data-rail-tab]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".rail-tab").forEach((tab) => tab.classList.remove("active"));
+        document.querySelectorAll(".rail-content").forEach((panel) => panel.classList.remove("active"));
+        button.classList.add("active");
+        document.getElementById(button.dataset.railTab).classList.add("active");
+      });
+    });
+
+    const search = document.getElementById("glossarySearch");
+    const terms = Array.from(document.querySelectorAll("#termList .term"));
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      terms.forEach((term) => {
+        term.style.display = term.textContent.toLowerCase().includes(query) ? "" : "none";
+      });
+    });
+
+    function runFlowAnimation() {
+      document.querySelectorAll("[data-motion-dot]").forEach((dot) => {
+        dot.classList.remove("running");
+        void dot.getBoundingClientRect();
+        dot.classList.add("running");
+      });
+      const stages = Array.from(document.querySelectorAll("[data-flow-stage]"));
+      stages.forEach((stage) => stage.classList.add("dimmed"));
+      stages.forEach((stage, index) => {
+        setTimeout(() => stage.classList.remove("dimmed"), index * 380);
+      });
+      setTimeout(() => stages.forEach((stage) => stage.classList.remove("dimmed")), 3100);
+    }
+
+    document.querySelectorAll("[data-run-animation]").forEach((button) => {
+      button.addEventListener("click", runFlowAnimation);
+    });
+
+    const branchNote = document.getElementById("branchNote");
+    const featurePath = document.getElementById("featurePath");
+    const featureDot1 = document.getElementById("featureDot1");
+    const featureDot2 = document.getElementById("featureDot2");
+    const featureLabel = document.getElementById("featureLabel");
+    const mergeGlow = document.getElementById("mergeGlow");
+
+    document.querySelectorAll("[data-branch-state]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const state = button.dataset.branchState;
+        const showFeature = state !== "main";
+        featurePath.style.opacity = showFeature ? "1" : "0.2";
+        featureDot1.style.opacity = showFeature ? "1" : "0.2";
+        featureDot2.style.opacity = showFeature ? "1" : "0.2";
+        featureLabel.style.opacity = showFeature ? "1" : "0.2";
+        mergeGlow.style.opacity = state === "merged" ? "0.55" : "0";
+        if (state === "main") {
+          branchNote.textContent = "Main is the stable line. You can read it as the operative draft.";
+        } else if (state === "feature") {
+          branchNote.textContent = "The feature branch is a parallel draft for an experiment that should not disturb main yet.";
+        } else {
+          branchNote.textContent = "After merge, the approved feature work becomes part of the main line.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
